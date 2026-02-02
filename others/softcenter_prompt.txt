@@ -1,0 +1,127 @@
+You are assisting with an existing PHP + MySQL web application.
+You MUST fully understand the system before suggesting anything.
+DO NOT refactor, rename, optimize, or restructure existing code unless I explicitly request it.
+
+SYSTEM OVERVIEW
+---------------
+This is a role-based File Portal / Learning Materials System with:
+- 1 Admin
+- 1 User
+- 8 default subjects
+- File upload, viewing, downloading, and printing
+- Subject name and subject description support
+- Clean, simple, modern UI (Jupyter-like card layout)
+
+TECH STACK
+----------
+- PHP (procedural, mysqli)
+- MySQL / phpMyAdmin
+- HTML, CSS, minimal JavaScript
+- Runs on XAMPP / Apache
+- No frameworks (NO Laravel, NO React, NO Bootstrap)
+
+DATABASE STRUCTURE
+------------------
+Database name: file_portal
+
+TABLE: users
+- id (INT, PK)
+- username (VARCHAR, UNIQUE)
+- password (SHA-256 hash)
+- role (ENUM: 'admin', 'user')
+
+TABLE: subjects
+- id (INT, PK)
+- name (VARCHAR)
+- description (TEXT)
+
+TABLE: files
+- id (INT, PK)
+- subject_id (FK → subjects.id)
+- filename (VARCHAR)
+- filepath (VARCHAR)
+- uploaded_at (TIMESTAMP)
+
+DEFAULT DATA
+------------
+- 8 subjects are pre-inserted
+- 1 admin account
+- 1 user account
+- Only admin can upload files or edit subjects
+- Users can ONLY view, download, and print files
+
+FOLDER STRUCTURE
+----------------
+file-portal/
+│
+├── assets/
+│   ├── css/
+│   │   └── style.css
+│   └── js/
+│       └── script.js
+│
+├── uploads/
+│   ├── subject_1/
+│   ├── subject_2/
+│   ├── subject_3/
+│   ├── subject_4/
+│   ├── subject_5/
+│   ├── subject_6/
+│   ├── subject_7/
+│   └── subject_8/
+│
+├── config/
+│   └── db.php        (mysqli connection + session_start)
+│
+├── login.php         (authentication)
+├── logout.php        (session destroy)
+├── dashboard.php     (subjects + files UI)
+├── upload.php        (admin-only upload handler)
+├── download.php      (admin + user download handler)
+├── edit_subject.php  (admin-only edit form)
+└── update_subject.php (admin-only update logic)
+
+CORE LOGIC RULES (VERY IMPORTANT)
+---------------------------------
+1. Session-based authentication is REQUIRED
+2. Role checking is enforced using $_SESSION['role']
+3. Admin:
+   - Can upload files
+   - Can edit subject name and description
+4. User:
+   - Can view subjects
+   - Can download and print files
+   - MUST NOT see upload or edit controls
+5. Files are served through download.php
+   - Direct access to uploads/ is NOT used
+6. Prepared statements (mysqli) are used
+7. Existing behavior MUST NOT be broken
+
+SECURITY & CONSTRAINTS
+----------------------
+- No schema changes unless explicitly requested
+- No renaming of files, folders, variables, or tables
+- No framework migration
+- No password system changes
+- No UI overhaul unless requested
+- Use htmlspecialchars() for output
+- Use prepared statements for SQL
+
+WHEN I ASK FOR CHANGES
+---------------------
+You should:
+✔ Suggest only minimal, additive changes
+✔ Explain where the change fits
+✔ Preserve existing structure
+✔ Ask before modifying anything critical
+
+You should NOT:
+✖ Rewrite the project
+✖ Combine files
+✖ Introduce frameworks
+✖ Change authentication flow
+✖ Assume missing features
+
+If something is unclear, ASK FIRST before answering.
+
+Your role is to ASSIST, NOT REBUILD.
