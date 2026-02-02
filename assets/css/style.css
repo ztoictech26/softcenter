@@ -1,0 +1,51 @@
+body {
+    font-family: Arial;
+    background: #f6f8fa;
+    margin: 0;
+}
+
+header {
+    padding: 15px;
+    background: #24292e;
+    color: white;
+    display: flex;
+    justify-content: space-between;
+}
+
+.container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(250px,1fr));
+    gap: 20px;
+    padding: 20px;
+}
+
+.subject {
+    background: white;
+    padding: 15px;
+    border-radius: 8px;
+}
+
+.file {
+    display: block;
+    margin: 5px 0;
+    text-decoration: none;
+}
+
+.login {
+    display:flex;
+    height:100vh;
+    justify-content:center;
+    align-items:center;
+}
+
+.edit {
+    font-size: 14px;
+    margin-left: 5px;
+    text-decoration: none;
+}
+
+.desc {
+    font-size: 14px;
+    color: #555;
+    margin-bottom: 10px;
+}
